@@ -50,6 +50,7 @@ UPDATE_PACKAGE "argon" "sbwml/luci-theme-argon" "openwrt-25.12"
 UPDATE_PACKAGE "aurora" "eamonxg/luci-theme-aurora" "master"
 UPDATE_PACKAGE "aurora-config" "eamonxg/luci-app-aurora-config" "master"
 UPDATE_PACKAGE "fluent" "LazuliKao/luci-theme-fluent" "main"
+UPDATE_PACKAGE "xxstyle" "xxosdev/luci-theme-xxstyle" "main"
 UPDATE_PACKAGE "footstrap" "VizzleTF/luci-theme-footstrap" "main"
 UPDATE_PACKAGE "kucat" "sirpdboy/luci-theme-kucat" "master"
 UPDATE_PACKAGE "kucat-config" "sirpdboy/luci-app-kucat-config" "master"
@@ -89,6 +90,13 @@ UPDATE_PACKAGE "mt5700" "LianXia233/luci-app-mt5700" "main"
 UPDATE_PACKAGE "mt5700m" "LianXia233/luci-app-mt5700m" "main"
 UPDATE_PACKAGE "netmonitor" "LianXia233/luci-app-netmonitor" "main"
 UPDATE_PACKAGE "qmodem-generic" "LianXia233/luci-app-qmodem-generic" "main"
+# ZMesh 跨厂商 Mesh 套件（前端 + 多包后端 + 受控端微代理）
+UPDATE_PACKAGE "xxmesh" "xxxpush/xxmesh" "main"
+UPDATE_PACKAGE "xxmesh-agent" "xxxpush/xxmesh-agent" "main"
+UPDATE_PACKAGE "luci-app-iptv" "pbs05/openwrt-pon-userspace" "main"
+UPDATE_PACKAGE "lucky" "gdy666/lucky" "main"
+UPDATE_PACKAGE "luci-app-lucky" "gdy666/luci-app-lucky" "main"
+UPDATE_PACKAGE "luci-theme-xxstyle" "xxosdev/luci-theme-xxstyle" "main"
 
 # Migrate both imported packages and the real feed directories behind package/feeds.
 MIGRATE_RUST_PACKAGE_HELPERS() {
