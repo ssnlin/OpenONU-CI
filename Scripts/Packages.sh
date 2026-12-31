@@ -98,6 +98,21 @@ UPDATE_PACKAGE "lucky" "gdy666/lucky" "main"
 UPDATE_PACKAGE "luci-app-lucky" "gdy666/luci-app-lucky" "main"
 UPDATE_PACKAGE "luci-theme-xxstyle" "xxosdev/luci-theme-xxstyle" "main"
 
+# ZMesh-Agent ZWRT backend: derive real VAP names from UCI option phy (wl0-ap0/wl1-ap0).
+# Without this, BE7000/ImmortalWRT reports zero clients to the AC.
+ZMESH_AGENT_ZWRT_PATCH="$GITHUB_WORKSPACE/Scripts/patches/zmesh-agent-zwrt-interface-fix.patch"
+if git -C ./package/xxmesh-agent apply --check --whitespace=nowarn "$ZMESH_AGENT_ZWRT_PATCH"; then
+    git -C ./package/xxmesh-agent apply --whitespace=nowarn "$ZMESH_AGENT_ZWRT_PATCH"
+    echo "Applied zmesh-agent ZWRT interface-name fix"
+elif git -C ./package/xxmesh-agent apply --reverse --check --whitespace=nowarn "$ZMESH_AGENT_ZWRT_PATCH" 2>/dev/null; then
+    echo "zmesh-agent ZWRT interface-name fix already applied"
+else
+    echo "ERROR: failed to apply zmesh-agent ZWRT interface-name fix" >&2
+    exit 1
+fi
+
+
+
 # Migrate both imported packages and the real feed directories behind package/feeds.
 MIGRATE_RUST_PACKAGE_HELPERS() {
 	local makefile
