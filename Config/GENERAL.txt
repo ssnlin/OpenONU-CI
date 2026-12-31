@@ -42,7 +42,7 @@ CONFIG_PACKAGE_luci-theme-xxstyle=y
 CONFIG_PACKAGE_nlbwmon=y
 
 #科学插件调整
-CONFIG_PACKAGE_luci-app-homeproxy=y
+# CONFIG_PACKAGE_luci-app-homeproxy=y
 #增加插件
 CONFIG_PACKAGE_luci-app-autoreboot=y
 # CONFIG_PACKAGE_luci-app-gecoosac=y
