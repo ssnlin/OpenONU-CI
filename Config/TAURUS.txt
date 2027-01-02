@@ -3,3 +3,32 @@ CONFIG_TARGET_taurus=y
 CONFIG_TARGET_taurus_generic=y
 #设备列表
 CONFIG_TARGET_ALL_PROFILES=y
+#RTL9617C 原生 PON 组件（feeds rtl9617c / rtl9617c_toys）
+#上游由 diy-part1.sh + apply-extra-packages.sh 默认开启，本 CI 不执行这两步，需在此显式选中
+#PON 控制套件（OMCI / 光链路状态）
+CONFIG_PACKAGE_rtl9617c-pon-control=y
+CONFIG_PACKAGE_luci-app-rtl9617c-pon=y
+CONFIG_PACKAGE_luci-i18n-rtl9617c-pon-zh-cn=y
+#PE 协处理器
+CONFIG_PACKAGE_rtl9617c-pe-offload=y
+CONFIG_PACKAGE_luci-app-rtl9617c-pe=y
+CONFIG_PACKAGE_luci-i18n-rtl9617c-pe-zh-cn=y
+#硬件流控 QoS v2（与 QoS v1 在包元数据里 CONFLICTS 互斥，二选一，这里选 v2）
+CONFIG_PACKAGE_luci-app-rtl9617c-qos-v2=y
+CONFIG_PACKAGE_luci-i18n-rtl9617c-qos-v2-zh-cn=y
+# CONFIG_PACKAGE_luci-app-rtl9617c-qos is not set
+# CONFIG_PACKAGE_luci-i18n-rtl9617c-qos-zh-cn is not set
+#IPTV v2 融合套件
+CONFIG_PACKAGE_luci-app-rtl9617c-iptv-v2=y
+CONFIG_PACKAGE_luci-i18n-rtl9617c-iptv-v2-zh-cn=y
+#rtp2httpd 在锁定的 packages feed 中缺失，保持默认 y 会让整个 iptv-v2 被 defconfig 剔除
+# CONFIG_PACKAGE_luci-app-rtl9617c-iptv-v2_WITH_RTP2HTTPD is not set
+#状态页温度挂件
+CONFIG_PACKAGE_luci-app-rtl9617c-status-temp=y
+#多宽带业务总控（Multi-WAN，含 1D-TCN 拥塞预测）
+CONFIG_PACKAGE_rtl9617c-mwan-tcn=y
+CONFIG_PACKAGE_luci-app-rtl9617c-multiwan=y
+CONFIG_PACKAGE_luci-i18n-rtl9617c-multiwan-zh-cn=y
+#PON 硬件加速 L2 桥接助手（来自 feeds rtl9617c_toys）
+CONFIG_PACKAGE_luci-app-rtl9617c-pon-bridge=y
+CONFIG_PACKAGE_luci-i18n-rtl9617c-pon-bridge-zh-cn=y
